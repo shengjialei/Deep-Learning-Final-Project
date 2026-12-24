@@ -1,0 +1,40 @@
+{
+  "width": 64,
+  "depth": 4,
+  "n_f": 1024,
+  "n_ic": 128,
+  "n_bc": 128,
+  "pool": 8192,
+  "pretrain": 1000,
+  "steps": 100,
+  "rounds": 10,
+  "n_val": 4096,
+  "nx": 513,
+  "nt": 101,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "nu": 0.003183098861837907,
+  "lr": 0.001,
+  "precision": "float64",
+  "actions": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "beta": 1,
+  "rad": 0.5,
+  "eps": 1e-12,
+  "rho": 0.9,
+  "explore": 0.15,
+  "temp": 0.25,
+  "prior": 0.5,
+  "reward_scale": 0.1,
+  "guard_rel": 0.25,
+  "guard_abs": 0.00001,
+  "min_gain": 0,
+  "chunk": 2048,
+  "log_every": 10
+}
