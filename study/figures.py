@@ -14,7 +14,7 @@ def legend(ax,n=4):
               handlelength=2.4,handletextpad=.4)
 
 
-def run():
+def run(curves_only=False):
     ev=Assessor()
     c=ev.c
     final=read('final')
@@ -29,10 +29,14 @@ def run():
         fig,a=panels(size=(8.2,5.3))
         for i,g in enumerate(c.groups):
             vals=arr(tr,metric,g).reshape(8,25)
-            line(a,cost,vals.mean(0),i,LABEL[i],3)
+            if g=='E' and np.array_equal(vals,arr(tr,metric,'D').reshape(8,25)):
+                continue
+            same=g=='D' and np.array_equal(vals,arr(tr,metric,'E').reshape(8,25))
+            line(a,cost,vals.mean(0),i,'D 与 E 重合' if same else LABEL[i],3)
         a.set(xlabel='累计梯度更新（千步，含淘汰分支）',ylabel=title,yscale='log',xticks=np.arange(3,16,2))
-        legend(a)
+        legend(a,3)
         save(fig,filename)
+    if curves_only:return
     fig,a=panels(size=(8.5,4.5))
     vals=np.stack([arr(final,'l2',g) for g in c.groups])
     a.boxplot(vals.T,showfliers=False,widths=.5,medianprops=dict(color='k',linewidth=2))

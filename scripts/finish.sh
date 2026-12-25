@@ -19,5 +19,8 @@ python -m study.stats
 python -m study.tables
 python -m study.pilot_fig
 python -m study.figures
+python -m study.cases
+python -m study.contrast
+python -m study.verify
 echo FINISHED
 date -Is

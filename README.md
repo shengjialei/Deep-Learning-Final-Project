@@ -122,3 +122,14 @@ Pilot 每组每种子 1000 + 10×200 = 3000 次更新。D/E 每轮两条各 100 
     python -m study.figures
 
 独立绘图需要系统字体 Droid Sans Fallback、DejaVu Sans 和命令 pdffonts、pdftotext。V1 的预实验诊断图依赖 runs/study/diagnosis-float64。若只复现正式部分，跳过 study.pilot_fig；完整表格脚本末段附加两种精度的开发相关性表，依赖上述诊断目录。原始运行日志与校验清单位于 runs/study/log 及 runs/study/v1.sha256。
+
+## 图表与完整性复核
+
+运行完独立分析、交换、统计、三线表、预实验与正式绘图后，以下命令生成首次分叉记录、配对比较和附加表，并检查全部产物。scripts/finish.sh 已串联这些命令。study.verify 校验完整交付目录，要求已有 V1 重放和开发产物。
+
+    python -m study.cases
+    python -m study.contrast
+    python -m study.verify
+    sha256sum -c runs/study/v1.sha256
+
+本次执行的计算成本、监测和异常修复记录见 docs/execution.md。交付物目录为 runs/study/analysis，快速查看 tables/matrix.csv、tables/l2_pairs.csv、swap_stats.csv、swap_differences.csv、first_divergence.csv 和 figures/13_contrasts.pdf。检查结果见 verification.txt。

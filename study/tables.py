@@ -5,7 +5,7 @@ from .stats import OUT,read
 from .run import ROOT
 
 DEST=OUT/'tables'
-names=dict(l2='相对 L2',mse='解均方误差',max_abs='最大绝对误差',local='局部均方根误差',
+names=dict(J='综合损失',l2='相对 L2',mse='解均方误差',max_abs='最大绝对误差',local='局部均方根误差',
            pde='残差均方',ic='初值均方',bc='边界均方',amp='幅值比',seconds='训练总秒数',
            train_s='纯训练秒数',sampling_s='采样秒数',validation_s='验证秒数',rss='峰值内存 MiB',
            kept='保留步数',discard_s='淘汰训练秒数',changed='记忆改变动作次数',rollback='回退次数',
@@ -44,7 +44,7 @@ def emit(key,title,headers,rows,limit=20):
 def main():
     DEST.mkdir(exist_ok=True)
     groups=read('final')
-    metrics=[['l2','mse','max_abs','local'],['pde','ic','bc','amp'],
+    metrics=[['l2','mse','max_abs','local'],['pde','ic','bc','J','amp'],
              ['seconds','train_s','sampling_s','validation_s','rss'],['steps','kept','lost','discard_s'],
              ['rollback_rate','accept','adaptive_rate','positive_rate','changed'],
              ['agree','common_agree','kept_agree','eff'],['rollback','adaptive','uniform','positive','conflict','relaxed']]
