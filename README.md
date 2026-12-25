@@ -83,3 +83,42 @@ Pilot 每组每种子 1000 + 10×200 = 3000 次更新。D/E 每轮两条各 100 
 - figures 下有跨组比较与各种子 D 组场图、候选配点图、策略图和 D/E 损失图。细线为单种子，粗线为均值。
 
 所有组按最终轮评价，不按测试结果选择轮次、种子或动作。三个种子只用于预实验，不据此宣称统计显著性。
+
+## 正式研究入口（保留上述 V1 入口和数据）
+
+先使用前文的环境配置步骤。完整说明在 docs/study.md，冻结约定在 docs/frozen.md，正式新入口使用单线程 CPU。所有新增实验位于 runs/study。独立复现必须采用新目录名，或在另一个仅含本地仓库代码与离线依赖的项目内副本运行。现有训练结果请勿覆盖。
+
+    source env.sh
+    sha256sum -c docs/protocol.sha256
+    python -m unittest -v
+    bash scripts/recover.sh
+    python -m study.feedback
+
+后两条仅在有原始 Pilot 检查点时用于离线诊断。开发与单组、断点、重放示例
+
+    nice -n 12 python -m study.run develop 2026 F --out example-dev
+    nice -n 12 python -m study.run formal 2030 F --stop 3 --out example-one
+    nice -n 12 python -m study.run formal 2030 F --resume --out example-one
+    nice -n 12 python -m study.run formal 2030 F --replay 3 --out example-one
+
+批量运行环境默认并发上限 8，可按资源调整。正式全量批处理自动跳过已经完成的组，并从首个未提交轮次继续。已有 A 到 G 包括全部消融。如单独再跑消融，指定另一个输出根名称。不要对同一实验重复提交并发作业。
+
+    WORKERS=8 bash scripts/batch.sh formal ABCDEFG
+    WORKERS=4 bash scripts/batch.sh independent-ablation DEFG
+    bash scripts/progress.sh
+
+在主实验完成后运行交换实验和全套离线分析
+
+    SWAP_WORKERS=2 bash scripts/swap.sh
+    nice -n 12 bash scripts/finish.sh
+
+如果需要单独运行，按以下顺序执行。分析、绘图和制表会重新生成派生文件，原模型与原始 JSON 保持只读。
+
+    python -m study.offline
+    python -m study.exchange
+    python -m study.stats
+    python -m study.tables
+    python -m study.pilot_fig
+    python -m study.figures
+
+独立绘图需要系统字体 Droid Sans Fallback、DejaVu Sans 和命令 pdffonts、pdftotext。V1 的预实验诊断图依赖 runs/study/diagnosis-float64。若只复现正式部分，跳过 study.pilot_fig；完整表格脚本末段附加两种精度的开发相关性表，依赖上述诊断目录。原始运行日志与校验清单位于 runs/study/log 及 runs/study/v1.sha256。
