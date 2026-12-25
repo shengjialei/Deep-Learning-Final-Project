@@ -7,3 +7,28 @@ __pycache__/
 *.pyc
 
 .venv-repro/
+
+# 本地运行数据与凭据
+.env
+.env.*
+*.whl
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.part
+*.tmp
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.ssh/
+.netrc
+.git-credentials
+.pytest_cache/
+.venv*/
+.idea/
+.vscode/

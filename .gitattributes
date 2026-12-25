@@ -1,0 +1,4 @@
+results/** -text
+*.sh text eol=lf
+*.py text eol=lf
+results/**/*.csv whitespace=cr-at-eol

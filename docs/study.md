@@ -2,7 +2,7 @@
 
 ## 一、保留范围
 
-v1-pilot 指向 f7766d4。原 src/、原有的两套配置与运行记录保留，runs/study/v1.sha256 列出运行前 840 个原文件的校验值。新增研究入口在 study/。开发后冻结的 formal-frozen 指向 d737082，docs/protocol.sha256 覆盖主训练代码、配置、依赖版本以及 docs/frozen.md 的决策与统计约定。
+v1-pilot 在发布历史中指向 2c9cf16。原 src/、原有的两套配置与运行记录保留，runs/study/v1.sha256 列出运行前 840 个原文件的校验值。新增研究入口在 study/。开发后冻结的 formal-frozen 在发布历史中指向 870826d，docs/protocol.sha256 覆盖主训练代码、配置、依赖版本以及 docs/frozen.md 的决策与统计约定。
 
 ## 二、怎样定位偏差
 
